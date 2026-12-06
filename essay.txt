@@ -1,0 +1,38 @@
+Q1. What is the Node.js Event Loop?
+
+The Event Loop is a mechanism provided by libuv that decides when callbacks can be 
+executed It allows Node.js to handle asynchronous operations without blocking the Main Thread
+
+Q2. What is Libuv and What Role Does It Play in Node.js?
+
+libuv is a cross-platform C library used by Node.js.
+
+Its main responsibilities include:
+- Providing the Event Loop
+- Providing the Thread Pool
+- Managing asynchronous I/O operations
+- Handling certain background operations such as File System and some Crypto operations
+
+Q3. How Does Node.js Handle Asynchronous Operations Under the Hood?
+JavaScript code executes on the Main Thread using V8
+When an asynchronous operation is requested, Node.js prepares the native operation
+The operation may be handled by the Operating System or libuv Thread Pool
+The Main Thread continues executing other JavaScript code
+When the operation completes, its result is communicated back to Node.js
+The Event Loop schedules the corresponding callback
+The callback executes on the Main JavaScript Thread
+
+Q4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+- Call Stack: Executes JavaScript code and manages function execution on the Main Thread
+- Event Queue: Holds callbacks or scheduled work that are ready for execution
+- Event Loop: Decides when callbacks can be executed and coordinates their execution after synchronous code finishes
+
+Q5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+
+The Thread Pool is a group of background threads provided by libuv
+It executes certain operations that would otherwise require blocking work
+
+Q6. How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+
+- Blocking: The Main Thread waits until the operation finishes before executing the next line of code. Example: fs.readFileSync()
+- Non-Blocking: The Main Thread does not wait for the operation to finish and continues executing other code. Example: fs.readFile()
